@@ -1,0 +1,26 @@
+{
+    "id": "/",
+    "name": "SIRIKSA — Sistem Informasi Respons Kepatuhan dan Perlindungan Masyarakat",
+    "short_name": "SIRIKSA",
+    "description": "Layanan informasi, pelaporan, dan tindak lanjut kepatuhan serta perlindungan masyarakat.",
+    "lang": "id",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#f8fafc",
+    "theme_color": "#172554",
+    "icons": [
+        {
+            "src": "/images/siriksa-icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/images/siriksa-icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}

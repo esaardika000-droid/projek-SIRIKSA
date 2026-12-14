@@ -1,0 +1,12 @@
+@extends('layouts.admin')
+
+@section('title', 'Ubah Akun')
+
+@section('content')
+    <div class="mb-6">
+        <a href="{{ route('admin.users.index') }}" class="text-sm font-bold text-blue-900 hover:text-emerald-700"><i class="fa-solid fa-arrow-left mr-1"></i>Kembali ke Kelola Akun</a>
+        <h1 class="mt-3 text-3xl font-extrabold text-blue-950">Ubah Akun</h1>
+        <p class="mt-2 text-sm text-slate-600">Kosongkan kolom kata sandi bila tidak ingin menggantinya.</p>
+    </div>
+    @include('admin.users.form', ['action' => route('admin.users.update', $user), 'method' => 'PUT', 'user' => $user])
+@endsection

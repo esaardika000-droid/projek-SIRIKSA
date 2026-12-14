@@ -1,0 +1,34 @@
+@extends('layouts.app')
+
+@section('title', 'Masuk Warga')
+
+@section('content')
+    <section class="mx-auto max-w-md px-4 py-12 sm:px-6">
+        <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-lg sm:p-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center gap-3">
+                    <img src="{{ asset('images/logo.png') }}" alt="Logo Satuan Polisi Pamong Praja" class="h-10 w-auto object-contain">
+                    <span class="font-heading text-lg font-extrabold tracking-tight text-blue-950">SIRIKSA</span>
+                </div>
+                <p class="mt-2 text-xs text-slate-500">Akses akun warga dan anggota Linmas</p>
+                <h1 class="mt-4 text-2xl font-extrabold text-blue-950">Masuk Warga</h1>
+                <p class="mt-2 text-sm text-slate-600">Masuk untuk melanjutkan ke portal publik SIRIKSA.</p>
+            </div>
+            <form method="POST" action="{{ route('public.login.submit') }}" class="mt-7 space-y-5">
+                @csrf
+                <div>
+                    <label for="email" class="mb-2 block text-sm font-bold">Email</label>
+                    <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-100">
+                </div>
+                <div>
+                    <label for="password" class="mb-2 block text-sm font-bold">Kata sandi</label>
+                    <input id="password" type="password" name="password" required autocomplete="current-password" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-100">
+                </div>
+                <button class="w-full rounded-xl bg-emerald-700 px-5 py-3.5 font-bold text-white hover:bg-emerald-800"><i class="fa-solid fa-right-to-bracket mr-2"></i>Masuk Warga</button>
+            </form>
+            <p class="mt-6 text-center text-sm text-slate-600">Belum punya akun?
+                <a href="{{ route('public.register') }}" class="font-bold text-emerald-800 hover:text-emerald-900">Buat akun publik</a>
+            </p>
+        </div>
+    </section>
+@endsection

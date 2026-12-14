@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('petugas_satpol_pps', function (Blueprint $table) {
+            $table->id();
+            $table->string('nama', 150);
+            $table->string('nip_nrp', 40)->nullable()->unique();
+            $table->string('regu_bidang', 120);
+            $table->foreignId('wilayah_linmas_id')->constrained('wilayah_linmas')->restrictOnDelete();
+            $table->enum('status_tugas', ['siaga', 'bertugas', 'selesai', 'nonaktif'])->default('siaga');
+            $table->string('lokasi_terakhir', 255)->nullable();
+            $table->text('catatan')->nullable();
+            $table->timestamps();
+
+            $table->index(['wilayah_linmas_id', 'status_tugas'], 'satpol_area_status_idx');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('petugas_satpol_pps');
+    }
+};
